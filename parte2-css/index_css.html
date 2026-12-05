@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Fest 2026 </title>
+    <!-- ============================================================
+         DA INCOLLARE NEL <head>, SUBITO PRIMA DI </head>
+         Tema: stazione spaziale futuristica.
+         Il CSS usa solo i tag già presenti nell'HTML:
+         la struttura della pagina non viene toccata.
+         ============================================================ -->
+
+    <!-- Font da Google Fonts: Orbitron per i titoli, Exo 2 per il testo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           1. COLORI E FONT
+           Le "variabili" si scrivono una volta sola qui e si riusano
+           ovunque con var(--nome).
+           ============================================================ */
+        :root {
+            --spazio: #05060f;
+            /* sfondo: spazio profondo */
+            --pannello: rgba(12, 18, 44, 0.72);
+            /* pannelli "olografici" */
+            --ciano: #3ef0ff;
+            /* luce principale */
+            --magenta: #ff4fd8;
+            /* luce secondaria */
+            --ambra: #ffc857;
+            /* per il totale */
+            --verde: #4dffb0;
+            --rosso: #ff5c7a;
+            --testo: #e6ecff;
+            --testo-tenue: #8f9bc4;
+            --linea: rgba(62, 240, 255, 0.22);
+
+            --font-titoli: "Orbitron", "Segoe UI", sans-serif;
+            --font-testo: "Exo 2", "Segoe UI", sans-serif;
+
+            /* Angoli tagliati in diagonale, tipici delle interfacce sci-fi */
+            --angoli: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+        }
+
+        /* ============================================================
+           2. SFONDO STELLATO E REGOLE DI BASE
+           ============================================================ */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: var(--spazio);
+            /* Ogni radial-gradient piccolo è una stella,
+               i due grandi in fondo sono nebulose colorate */
+            background-image:
+                radial-gradient(1px 1px at 20px 30px, #ffffff, transparent),
+                radial-gradient(1px 1px at 140px 90px, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1.5px 1.5px at 230px 170px, #bff6ff, transparent),
+                radial-gradient(1px 1px at 320px 50px, #ffffff, transparent),
+                radial-gradient(1px 1px at 380px 240px, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 80px 250px, #ffd6f5, transparent),
+                radial-gradient(1px 1px at 270px 280px, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(ellipse at 90% 0%, rgba(255, 79, 216, 0.22), transparent 45%),
+                radial-gradient(ellipse at 0% 35%, rgba(62, 240, 255, 0.16), transparent 45%);
+            background-size:
+                400px 300px, 400px 300px, 400px 300px, 400px 300px,
+                400px 300px, 400px 300px, 400px 300px, 100% 100%, 100% 100%;
+            background-attachment: fixed;
+            /* le stelle restano ferme mentre scorri */
+        }
+
+        body {
+            max-width: 960px;
+            /* larghezza massima della pagina */
+            margin: 0 auto;
+            /* centrata */
+            padding: 72px 24px 0;
+            color: var(--testo);
+            font-family: var(--font-testo);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-titoli);
+            line-height: 1.15;
+            margin: 0 0 16px;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: var(--ciano);
+            font-weight: 600;
+            text-underline-offset: 4px;
+        }
+
+        a:hover {
+            color: var(--magenta);
+            text-shadow: 0 0 10px rgba(255, 79, 216, 0.7);
+            /* effetto neon */
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--magenta);
+            outline-offset: 4px;
+        }
+
+        /* ============================================================
+           3. HEADER
+           L'header diventa una griglia a 3 colonne: titolo e paragrafi
+           occupano tutta la larghezza, le 3 immagini si mettono in fila.
+           ============================================================ */
+        header {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 14px;
+        }
+
+        header>* {
+            grid-column: 1 / -1;
+            /* tutti gli elementi: larghezza piena */
+        }
+
+        header>img {
+            grid-column: auto;
+            /* le immagini: una colonna ciascuna */
+            width: 100%;
+            /* vince sull'attributo width dell'HTML */
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            /* ritaglia senza deformare */
+            clip-path: var(--angoli);
+            border: 2px solid rgba(62, 240, 255, 0.5);
+            margin: 16px 0 32px;
+        }
+
+        header h1 {
+            font-size: clamp(2.2rem, 7.5vw, 5rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: #eafcff;
+            /* Più ombre colorate sovrapposte = scritta luminosa */
+            text-shadow:
+                0 0 8px rgba(62, 240, 255, 0.8),
+                0 0 32px rgba(62, 240, 255, 0.45),
+                0 0 64px rgba(255, 79, 216, 0.3);
+            margin-bottom: 18px;
+        }
+
+        /* Sottotitolo (il paragrafo che contiene <em>) */
+        header p:has(em) {
+            font-size: 1.25rem;
+            color: #ffb8f0;
+            margin: 0 0 16px;
+        }
+
+        /* Data e luogo (il paragrafo che contiene <strong>): pannello di controllo */
+        header p:has(strong) {
+            justify-self: start;
+            /* largo solo quanto il testo */
+            background: rgba(62, 240, 255, 0.12);
+            border: 1px solid var(--ciano);
+            color: var(--ciano);
+            padding: 10px 22px;
+            margin: 0 0 20px;
+            clip-path: var(--angoli);
+            font-family: var(--font-titoli);
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Frase descrittiva: l'ultimo paragrafo dell'header */
+        header p:last-of-type {
+            max-width: 56ch;
+            color: var(--testo-tenue);
+            margin: 0;
+        }
+
+        /* ============================================================
+           4. SEZIONI = PANNELLI OLOGRAFICI
+           ============================================================ */
+        section {
+            background: var(--pannello);
+            border: 1px solid var(--linea);
+            padding: 32px;
+            clip-path: var(--angoli);
+            backdrop-filter: blur(6px);
+            /* sfoca le stelle dietro */
+        }
+
+        section h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ciano);
+            text-shadow: 0 0 12px rgba(62, 240, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        /* La linea <hr> diventa un raggio di luce */
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--ciano), var(--magenta), transparent);
+            margin: 36px 0;
+            opacity: 0.7;
+        }
+
+        /* --- Tabelle (programma e budget) --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--linea);
+        }
+
+        /* Prima riga = intestazioni */
+        tr:first-child th {
+            font-family: var(--font-titoli);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--testo-tenue);
+            padding-top: 0;
+            border-bottom: 1px solid var(--ciano);
+        }
+
+        /* Riga illuminata quando ci passi sopra con il mouse */
+        tr:hover td {
+            background: rgba(62, 240, 255, 0.06);
+        }
+
+        /* Tabella del programma (quella con 3 colonne):
+           gli orari diventano cifre luminose da display digitale */
+        table:has(th:nth-child(3)) td:first-child {
+            font-family: var(--font-titoli);
+            font-weight: 700;
+            color: var(--ciano);
+            text-shadow: 0 0 10px rgba(62, 240, 255, 0.6);
+            width: 100px;
+        }
+
+        table:has(th:nth-child(3)) td:last-child {
+            color: var(--testo-tenue);
+        }
+
+        /* Tabella del budget (quella con 2 colonne): prezzi a destra */
+        table:not(:has(th:nth-child(3))) {
+            max-width: 440px;
+        }
+
+        table:not(:has(th:nth-child(3))) td:last-child,
+        table:not(:has(th:nth-child(3))) th:last-child {
+            text-align: right;
+        }
+
+        /* Riga del Totale (l'ultima riga, fatta con i th) */
+        tr:last-child th {
+            font-family: var(--font-titoli);
+            font-size: 1.05rem;
+            color: var(--ambra);
+            text-shadow: 0 0 12px rgba(255, 200, 87, 0.5);
+            border-top: 1px solid var(--ambra);
+            border-bottom: 0;
+        }
+
+        /* --- Liste --- */
+        section ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        section li::marker {
+            color: var(--magenta);
+            /* pallini colorati */
+        }
+
+        /* Checklist (la sezione con una lista e senza h3):
+           ogni voce diventa una riga del pannello */
+        section:has(> ul):not(:has(> h3)) ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        section:has(> ul):not(:has(> h3)) li {
+            padding: 12px 0 12px 28px;
+            border-bottom: 1px solid var(--linea);
+            position: relative;
+        }
+
+        /* Piccolo indicatore luminoso a sinistra di ogni voce */
+        section:has(> ul):not(:has(> h3)) li::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            margin-top: -4px;
+            background: var(--ciano);
+            box-shadow: 0 0 10px var(--ciano);
+        }
+
+        /* --- Informazioni utili (la sezione con gli h3): 3 colonne --- */
+        section:has(> h3) {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 28px;
+        }
+
+        section:has(> h3) h2 {
+            grid-column: 1 / -1;
+        }
+
+        section:has(> h3) h3 {
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            color: #ffb8f0;
+            margin-bottom: 10px;
+        }
+
+        /* Ogni titoletto con la sua lista sotto, in colonna */
+        section:has(> h3) h3:nth-of-type(1) {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        section:has(> h3) ul:nth-of-type(1) {
+            grid-column: 1;
+            grid-row: 3;
+        }
+
+        section:has(> h3) h3:nth-of-type(2) {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        section:has(> h3) ul:nth-of-type(2) {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        section:has(> h3) h3:nth-of-type(3) {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        section:has(> h3) ul:nth-of-type(3) {
+            grid-column: 3;
+            grid-row: 3;
+        }
+
+        /* --- Immagini dell'evento (la sezione con le img): 2 colonne --- */
+        section:has(> img) {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        section:has(> img) h2 {
+            grid-column: 1 / -1;
+            margin-bottom: 6px;
+        }
+
+        section:has(> img) img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            clip-path: var(--angoli);
+            border: 2px solid rgba(255, 79, 216, 0.5);
+        }
+
+        /* ============================================================
+           5. FOOTER
+           ============================================================ */
+        footer {
+            color: var(--testo-tenue);
+            font-size: 0.9rem;
+            padding: 8px 0 56px;
+        }
+
+        footer p {
+            margin: 4px 0;
+        }
+
+        /* ============================================================
+           6. MODULO DI CONTATTO (serve solo nella Parte 3)
+           ============================================================ */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .nota {
+            color: var(--testo-tenue);
+            margin: 0 0 24px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            font-family: var(--font-titoli);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ciano);
+            margin-bottom: 8px;
+        }
+
+        .campo input,
+        .campo textarea {
+            width: 100%;
+            font: inherit;
+            color: var(--testo);
+            background: rgba(5, 6, 15, 0.7);
+            padding: 12px 14px;
+            border: 1px solid var(--linea);
+            border-radius: 0;
+        }
+
+        .campo input::placeholder,
+        .campo textarea::placeholder {
+            color: #5d6890;
+        }
+
+        .campo input:focus,
+        .campo textarea:focus {
+            border-color: var(--ciano);
+            box-shadow: 0 0 14px rgba(62, 240, 255, 0.35);
+        }
+
+        .campo input:focus-visible,
+        .campo textarea:focus-visible {
+            outline: 2px solid var(--magenta);
+            outline-offset: 4px;
+        }
+
+        .campo .campo-errato {
+            border-color: var(--rosso);
+        }
+
+        .errore {
+            color: var(--rosso);
+            font-size: 0.9rem;
+            margin: 6px 0 0;
+        }
+
+        .errore:empty {
+            display: none;
+        }
+
+        .bottone {
+            background: var(--ciano);
+            color: var(--spazio);
+            font-family: var(--font-titoli);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 14px 28px;
+            border: 0;
+            clip-path: var(--angoli);
+            cursor: pointer;
+        }
+
+        .bottone:hover {
+            background: var(--magenta);
+        }
+
+        /* Con gli angoli tagliati il bordo del focus non si vedrebbe:
+           il pulsante cambia colore e si sottolinea */
+        .bottone:focus-visible {
+            outline: none;
+            background: var(--magenta);
+            text-decoration: underline;
+        }
+
+        .bottone:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .conferma {
+            background: rgba(77, 255, 176, 0.08);
+            border: 1px solid var(--verde);
+            box-shadow: 0 0 20px rgba(77, 255, 176, 0.2);
+            clip-path: var(--angoli);
+            padding: 24px;
+        }
+
+        .conferma h3 {
+            font-size: 1rem;
+            letter-spacing: 0.06em;
+            color: var(--verde);
+        }
+
+        .conferma p {
+            margin: 0 0 16px;
+        }
+
+        /* ============================================================
+           7. ANIMAZIONE: il titolo pulsa piano come un'insegna luminosa.
+           Parte solo se l'utente non ha chiesto di ridurre le animazioni.
+           ============================================================ */
+        @media (prefers-reduced-motion: no-preference) {
+            header h1 {
+                animation: pulsa 4s ease-in-out infinite;
+            }
+
+            @keyframes pulsa {
+
+                0%,
+                100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.82;
+                }
+            }
+        }
+
+        /* ============================================================
+           8. SCHERMI PICCOLI (telefono): sotto i 760px di larghezza
+           ============================================================ */
+        @media (max-width: 760px) {
+            body {
+                padding-top: 48px;
+            }
+
+            /* Prima foto larga, le altre due affiancate sotto */
+            header {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            header>img:first-of-type {
+                grid-column: 1 / -1;
+                margin-bottom: 0;
+            }
+
+            section {
+                padding: 24px 20px;
+            }
+
+            /* Informazioni utili: una colonna sola */
+            section:has(> h3) {
+                display: block;
+            }
+
+            section:has(> img) {
+                grid-template-columns: 1fr;
+            }
+
+            th,
+            td {
+                padding: 12px 8px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <h1>DevFest2026</h1>
+        <p><em>Una giornata dedicata al mondo della tecnologia</em></p>
+        <img src="../img/keynote.jpg" alt="una conferenza su tech" width="380">
+        <img src="../img/laboratorio.jpg" alt="gruppo di laboratorio" width="380">
+        <img src="../img/sala-conferenze.jpg" alt="sala conferenza" width="380">
+        <p><strong> Sabato 12 dicembre 2026 &mdash; Milano</strong></p>
+        <p>Una giornata per scoprire nuove tecnologie, partecipare a workshop e incontrare altri sviluppatori</p>
+
+    </header>
+    <hr>
+    <section>
+        <h2><strong>Programma della giornata</strong></h2>
+        <table>
+            <!--riga 1:intestazioni-->
+            <tr>
+                <th>Orario</th>
+                <th>Attività</th>
+                <th>Sala</th>
+            </tr>
+            <tr>
+                <td>09:00</td>
+                <td>Keynote di apertura</td>
+                <td>Main stage</td>
+            </tr>
+
+            <tr>
+                <td>10:30</td>
+                <td>Introduzione al web</td>
+                <td>Sala A</td>
+            </tr>
+            <tr>
+                <td>14:00</td>
+                <td>Work shop di HTML</td>
+                <td>Sala B</td>
+            </tr>
+
+            <tr>
+                <td>16:00</td>
+                <td>Intelligenza artificiale</td>
+                <td>Main stage</td>
+            </tr>
+        </table>
+    </section>
+    <hr>
+    </section>
+    <h2>La mia checklist</h2>
+    <ul>
+        <li>Acquistare biglietto &mdash;&check;</li>
+        <li>Prenotare il treno &mdash;&check;</li>
+        <li>Preparare il computer&mdash;&cross;</li>
+        <li>Iscriversi ai workshop&mdash;&cross;</li>
+    </ul>
+    </section>
+    <hr>
+    <section>
+        <h2>Budget previsto</h2>
+        <table>
+            <tr>
+                <th>Descrizione</th>
+                <th>Costo</th>
+            </tr>
+            <tr>
+                <td>Biglietto evento</td>
+                <td> 35&euro;</td>
+            </tr>
+            <tr>
+                <td>Trasporto</td>
+                <td> 20&euro;</td>
+            </tr>
+            <tr>
+                <td>Pranzo</td>
+                <td> 15&euro;</td>
+            </tr>
+            <tr>
+                <th> Totale</th>
+                <th>70&euro;</th>
+            </tr>
+        </table>
+
+
+    </section>
+    <hr>
+    <section>
+        <h2>Informazioni utili</h2>
+        <h3>Cosa portare</h3>
+        <ul>
+            <li>Computer portatile</li>
+            <li>Caricabatterie</li>
+            <li>Documento d'identità</li>
+        </ul>
+        <h3>Argomenti della conferenza</h3>
+        <ul>
+            <li>Web Development</li>
+            <li>Intelligenza artificiale</li>
+            <li>Cybersecurity</li>
+        </ul>
+        <h3>Risorse per prepararsi</h3>
+        <ul>
+            <li> <a href="https://developer.mozilla.org/en-US/"> MDN Web Docs</a></li>
+            <li> <a href="https://github.com">GitHub</a></li>
+        </ul>
+    </section>
+    <hr>
+    <section>
+        <h2>Immagini dell'evento</h2>
+        <img src="../img/networking.jpg" alt="pausa pranzo" width="380">
+        <img src="../img/workshop.jpg" alt="gruppo lavoro" width="380">
+    </section>
+    <hr>
+    <footer>
+        <p> Pagina realizzata da Sciotti Francesco &mdash; 2026 </p>
+        <p> Evento immaginario a scopo didattico. Illustrazioni generate con AI</p>
+    </footer>
+
+</body>
+
+</html>
